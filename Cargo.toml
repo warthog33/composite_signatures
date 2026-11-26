@@ -57,8 +57,9 @@ x509-cert = "0.3.0"
 
 
 [patch.crates-io]
-hybrid-array = { path = "../hybrid-array-mod-4.0.14" }
-#hybrid-array = { git = "https://github.com/warthog33/hybrid-array-mod.git/" }
+#hybrid-array = { path = "../hybrid-array-mod-4.0.14" }
+#hybrid-array = { path = "../hybrid-array-mod" }
+hybrid-array = { git = "https://github.com/warthog33/hybrid-array-mod.git/" }
 
 
 
