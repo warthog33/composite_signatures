@@ -1,0 +1,64 @@
+[package]
+name = "composite_signatures"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+default = ["rustcrypto-ml-dsa"]
+all = ["rustcrypto-ml-dsa", "rustcrypto-sha2", "rustcrypto-shake", "rustcrypto-rsa", "rustcrypto-ed25519", "rustcrypto-ed448", "rustcrypto-p256", "rustcrypto-p384", "rustcrypto-p521", "rustcrypto-bp384", "rustcrypto-bp256"]
+rustcrypto-ml-dsa = ["dep:ml-dsa"]
+rustcrypto-sha2 = ["dep:sha2"]
+rustcrypto-shake = ["dep:shake"]
+rustcrypto-rsa = ["dep:rsa", "rustcrypto-sha2"]
+rustcrypto-ed25519 = [ "dep:ed25519-dalek", "rustcrypto-sha2" ]
+rustcrypto-ed448 = [ "dep:ed448-goldilocks-plus", "rustcrypto-shake" ]
+rustcrypto-ecdsa = ["dep:ecdsa"]
+rustcrypto-p256 = ["dep:p256", "rustcrypto-ecdsa", "rustcrypto-sha2"]
+rustcrypto-p384 = ["dep:p384", "rustcrypto-ecdsa", "rustcrypto-sha2"]
+rustcrypto-p521 = ["dep:p521", "rustcrypto-ecdsa", "rustcrypto-sha2"]
+rustcrypto-bp256 = ["dep:bp256", "rustcrypto-ecdsa", "rustcrypto-sha2"]
+rustcrypto-bp384 = ["dep:bp384", "rustcrypto-ecdsa", "rustcrypto-sha2"]
+
+
+[dependencies]
+signature = { version = "3.0.0", features=["digest"] }
+cipher = { version = "0.5.2" }
+
+hybrid-array = { version = "=0.4.14", features=["extra-sizes"]}
+pkcs8 = { version = "0.11.0", features=["alloc"]}
+sec1 = "0.8.1"
+rand = "0.10.3"
+
+
+sha2 = { version = "0.11.1", optional = true }
+shake = { version = "0.1.0", optional = true }
+
+ml-dsa = { version = "0.1.1", features = ["rand_core"], optional = true }
+ecdsa = { version = "0.17.0", features = ["algorithm"], optional = true }
+p256 = { version = "0.14.0", features = ["ecdsa", "ecdsa-core"], optional = true }
+p384 = { version = "0.14.0", optional = true }
+p521 = { version = "0.14.0", optional = true}
+bp256 = { version = "0.14.0", features= ["ecdsa", "arithmetic", "sha256"], optional = true }
+bp384 = { version = "0.14.0", features = ["ecdsa", "arithmetic", "sha384"], optional = true}
+rsa = { version = "0.10.0-rc.18", features = ["sha2", "getrandom"], optional = true }
+ed448-goldilocks-plus = { version = "0.18.1", optional = true }
+ed25519-dalek = {version = "3.0.0", features=["rand_core", "digest"], optional = true}
+
+
+
+[dev-dependencies]
+composite_signatures = { path = ".", features = ["all"] } 
+base64 = "0.23.1"
+serde = { version = "1.0.229", features=["derive"] }
+serde_json = {version = "1.0.154"}
+serde_with = { version = "3.24.0", features=["base64", "hex"]}
+json = "0.12.4"
+x509-cert = "0.3.0"
+
+
+[patch.crates-io]
+hybrid-array = { path = "../hybrid-array-mod-4.0.14" }
+#hybrid-array = { git = "https://github.com/warthog33/hybrid-array-mod.git/" }
+
+
+
